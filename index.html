@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tea Supply Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar no-print">
+      <div class="sidebar-brand">
+        <div class="brand-icon">🍃</div>
+        <div class="brand-title">
+          <h2>TeaSupply</h2>
+          <span>Management System</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-menu">
+        <a href="#dashboard" class="menu-item active" id="nav-dashboard">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#new-bill" class="menu-item" id="nav-new-bill">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          <span>New Monthly Bill</span>
+        </a>
+        <a href="#history" class="menu-item" id="nav-history">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span>Bill Records</span>
+        </a>
+        <a href="#settings" class="menu-item" id="nav-settings">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <p>© 2026 TeaSupply</p>
+        <span class="status-indicator online">System Online</span>
+      </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="main-content no-print">
+      
+      <!-- Top header bar -->
+      <header class="top-bar">
+        <h1 id="page-title">Dashboard</h1>
+        <div class="user-profile">
+          <div class="user-avatar">AD</div>
+          <div class="user-details">
+            <span class="user-name">Administrator</span>
+            <span class="user-role">Supply Manager</span>
+          </div>
+        </div>
+      </header>
+      
+      <!-- View Containers -->
+      <div class="view-viewport">
+        
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-icon weight">⚖️</div>
+              <div class="metric-content">
+                <h3>Total Leaf Weight</h3>
+                <p id="stat-total-weight">0.0 KG</p>
+                <span class="stat-sub">Big: <strong id="stat-weight-big">0</strong> KG | Small: <strong id="stat-weight-small">0</strong> KG</span>
+              </div>
+            </div>
+            
+            <div class="metric-card">
+              <div class="metric-icon cash">💵</div>
+              <div class="metric-content">
+                <h3>Total Payouts</h3>
+                <p id="stat-total-payout">LKR 0.00</p>
+                <span class="stat-sub" id="stat-month-label">June 2026 collections</span>
+              </div>
+            </div>
+            
+            <div class="metric-card">
+              <div class="metric-icon docs">📝</div>
+              <div class="metric-content">
+                <h3>Total Bills Issued</h3>
+                <p id="stat-total-bills">0</p>
+                <span class="stat-sub">Across all registered customers</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="dashboard-tables">
+            <div class="recent-bills-container card-panel">
+              <div class="panel-header">
+                <h2>Recent Bills</h2>
+                <button class="btn btn-primary" onclick="navigateTo('new-bill')">Create Bill</button>
+              </div>
+              <div class="table-wrapper">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Customer ID / Name</th>
+                      <th>Month</th>
+                      <th>Total Leaves</th>
+                      <th>Net Payout</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-bills-list">
+                    <!-- Dynamic -->
+                    <tr>
+                      <td colspan="6" class="text-center text-muted">No bills found. Create a new bill to begin!</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- NEW BILL VIEW -->
+        <section id="view-new-bill" class="view-section">
+          <div class="bill-creator-layout">
+            <!-- Left Side: Inputs -->
+            <div class="card-panel bill-form-panel">
+              <h2>Enter Bill Details</h2>
+              <form id="bill-form" class="custom-form">
+                
+                <div class="form-section-title">Customer & Period Details</div>
+                <div class="form-row">
+                  <div class="form-group col-6 autocomplete">
+                    <label for="bill-customer-id">Customer ID *</label>
+                    <input type="text" id="bill-customer-id" placeholder="e.g. C001" required autocomplete="off">
+                    <div id="autocomplete-list" class="autocomplete-items"></div>
+                  </div>
+                  
+                  <div class="form-group col-6">
+                    <label for="bill-customer-name">Customer Name *</label>
+                    <input type="text" id="bill-customer-name" placeholder="e.g. Perera" required>
+                  </div>
+                </div>
+                
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="bill-month-year">Month / Year *</label>
+                    <input type="month" id="bill-month-year" required>
+                  </div>
+                </div>
+                
+                <div class="form-section-title">Tea Leaves Collected (KG)</div>
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="bill-weight-big">Big Leaves Weight (KG)</label>
+                    <input type="number" step="0.1" min="0" id="bill-weight-big" value="0.0">
+                  </div>
+                  
+                  <div class="form-group col-6">
+                    <label for="bill-weight-small">Small Leaves Weight (KG)</label>
+                    <input type="number" step="0.1" min="0" id="bill-weight-small" value="0.0">
+                  </div>
+                </div>
+
+                <div class="form-section-title">Advances & Cash Issued (LKR)</div>
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="bill-advance-big">Advances - Big Leaves (LKR)</label>
+                    <input type="number" step="1" min="0" id="bill-advance-big" value="0">
+                  </div>
+                  
+                  <div class="form-group col-6">
+                    <label for="bill-advance-small">Advances - Small Leaves (LKR)</label>
+                    <input type="number" step="1" min="0" id="bill-advance-small" value="0">
+                  </div>
+                </div>
+
+                <div class="form-section-title">Fertilizer Supply Costs (LKR)</div>
+                <div class="form-row">
+                  <div class="form-group col-6">
+                    <label for="bill-fertilizer-big">Fertilizer - Big Leaves (LKR)</label>
+                    <input type="number" step="1" min="0" id="bill-fertilizer-big" value="0">
+                  </div>
+                  
+                  <div class="form-group col-6">
+                    <label for="bill-fertilizer-small">Fertilizer - Small Leaves (LKR)</label>
+                    <input type="number" step="1" min="0" id="bill-fertilizer-small" value="0">
+                  </div>
+                </div>
+                
+                <div class="form-actions">
+                  <button type="button" class="btn btn-secondary" onclick="resetBillForm()">Clear Form</button>
+                  <button type="submit" class="btn btn-primary">Save & Generate Bill</button>
+                </div>
+              </form>
+            </div>
+            
+            <!-- Right Side: Sheet Worksheet Live Preview -->
+            <div class="bill-preview-panel">
+              <div class="sheet-container card-panel">
+                <div class="sheet-title">TEA SUPPLY MANAGEMENT SYSTEM - MONTHLY BILL CALCULATOR</div>
+                
+                <div class="sheet-meta">
+                  <div class="sheet-meta-item">
+                    <span class="label">Customer Name / ID:</span>
+                    <span id="sheet-preview-customer" class="value text-highlight">Ex: Perera - C001</span>
+                  </div>
+                  <div class="sheet-meta-item">
+                    <span class="label">Month / Year:</span>
+                    <span id="sheet-preview-month" class="value text-highlight">June 2026</span>
+                  </div>
+                </div>
+                
+                <div class="table-wrapper">
+                  <table class="sheet-table">
+                    <thead>
+                      <tr>
+                        <th>Calculation Step</th>
+                        <th>Big Leaves (ලොකු දළු)</th>
+                        <th>Rate (LKR)</th>
+                        <th>Small Leaves (පොඩි දළු)</th>
+                        <th>Rate (LKR)</th>
+                        <th>Total Amount (LKR)</th>
+                        <th>Notes / Formula</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Row 1 -->
+                      <tr>
+                        <td class="step-label">1. Total Weight Collected (මුළු බර) KG</td>
+                        <td id="preview-total-wt-big" class="cell-num">0.0 KG</td>
+                        <td class="cell-empty"></td>
+                        <td id="preview-total-wt-small" class="cell-num">0.0 KG</td>
+                        <td class="cell-empty"></td>
+                        <td class="cell-empty"></td>
+                        <td class="cell-note">Enter raw monthly weights</td>
+                      </tr>
+                      
+                      <!-- Row 2 -->
+                      <tr>
+                        <td class="step-label">2. 2% Deduction (2% කප්පාදුව) KG</td>
+                        <td id="preview-deduct-big" class="cell-num">0.0 KG</td>
+                        <td class="cell-empty"></td>
+                        <td id="preview-deduct-small" class="cell-num">0.0 KG</td>
+                        <td class="cell-empty"></td>
+                        <td class="cell-empty"></td>
+                        <td class="cell-note">ROUND(Weight * 2%)</td>
+                      </tr>
+                      
+                      <!-- Row 3 -->
+                      <tr>
+                        <td class="step-label">3. Net Weight (ශුද්ධ බර) KG</td>
+                        <td id="preview-net-wt-big" class="cell-num font-weight-bold">0.0 KG</td>
+                        <td id="preview-rate-big" class="cell-currency font-weight-bold">Rs. 180</td>
+                        <td id="preview-net-wt-small" class="cell-num font-weight-bold">0.0 KG</td>
+                        <td id="preview-rate-small" class="cell-currency font-weight-bold">Rs. 220</td>
+                        <td class="cell-empty"></td>
+                        <td class="cell-note">Total Weight - Deduction</td>
+                      </tr>
+                      
+                      <!-- Row 4 -->
+                      <tr>
+                        <td class="step-label">4. Gross Earnings (දළ වටිනාකම) LKR</td>
+                        <td class="cell-empty"></td>
+                        <td class="cell-empty"></td>
+                        <td class="cell-empty"></td>
+                        <td class="cell-empty"></td>
+                        <td id="preview-gross-earnings" class="cell-currency cell-highlight">Rs. 0.00</td>
+                        <td class="cell-note">Net Weight * Rate</td>
+                      </tr>
+                      
+                      <!-- Row 5 -->
+                      <tr>
+                        <td class="step-label">5. Transport Cost (ප්‍රවාහන ගාස්තු) LKR</td>
+                        <td class="cell-empty"></td>
+                        <td class="cell-empty"></td>
+                        <td class="cell-empty"></td>
+                        <td class="cell-empty"></td>
+                        <td id="preview-transport" class="cell-currency text-negative">Rs. 0.00</td>
+                        <td class="cell-note">Net Weight * Rs.3 (Deduction)</td>
+                      </tr>
+                      
+                      <!-- Row 6 -->
+                      <tr>
+                        <td class="step-label">6. Advances & Cash Issued (අත්තිකාරම්) LKR</td>
+                        <td id="preview-advance-big" class="cell-currency text-negative">Rs. 0</td>
+                        <td class="cell-empty"></td>
+                        <td id="preview-advance-small" class="cell-currency text-negative">Rs. 0</td>
+                        <td class="cell-empty"></td>
+                        <td id="preview-advance-total" class="cell-currency text-negative">Rs. 0.00</td>
+                        <td class="cell-note">Deduct advances payments</td>
+                      </tr>
+                      
+                      <!-- Row 7 -->
+                      <tr>
+                        <td class="step-label">7. Fertilizer Cost (පොහොර මුදල්) LKR</td>
+                        <td id="preview-fertilizer-big" class="cell-currency text-negative">Rs. 0</td>
+                        <td class="cell-empty"></td>
+                        <td id="preview-fertilizer-small" class="cell-currency text-negative">Rs. 0</td>
+                        <td class="cell-empty"></td>
+                        <td id="preview-fertilizer-total" class="cell-currency text-negative">Rs. 0.00</td>
+                        <td class="cell-note">Deduct fertilizer supply balance</td>
+                      </tr>
+                      
+                      <!-- Row 8 -->
+                      <tr class="final-row">
+                        <td class="step-label final-payable font-weight-bold uppercase">Final Net Payable To Customer (ශුද්ධ මුදල)</td>
+                        <td class="cell-empty"></td>
+                        <td class="cell-empty"></td>
+                        <td class="cell-empty"></td>
+                        <td class="cell-empty"></td>
+                        <td id="preview-net-payable" class="cell-currency final-cell">Rs. 0.00</td>
+                        <td class="cell-note">Gross - (Transport + Advance + Fert.)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- HISTORY VIEW -->
+        <section id="view-history" class="view-section">
+          <div class="card-panel">
+            <div class="history-controls">
+              <div class="search-box-container">
+                <input type="text" id="history-search-input" placeholder="Search by Customer ID or Name...">
+              </div>
+              <div class="filter-box-container">
+                <input type="month" id="history-filter-month">
+                <button class="btn btn-secondary" onclick="clearHistoryFilters()">Reset</button>
+              </div>
+            </div>
+            
+            <div class="table-wrapper mt-20">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date Created</th>
+                    <th>Customer Name / ID</th>
+                    <th>Month / Year</th>
+                    <th>Big Leaves (Net)</th>
+                    <th>Small Leaves (Net)</th>
+                    <th>Total Net Weight</th>
+                    <th>Net Payout</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="history-bills-list">
+                  <!-- Dynamic -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        
+        <!-- SETTINGS VIEW -->
+        <section id="view-settings" class="view-section">
+          <div class="settings-grid">
+            <div class="card-panel">
+              <h2>Default System Rates</h2>
+              <form id="settings-form" class="custom-form mt-20">
+                <div class="form-group">
+                  <label for="settings-big-rate">Default Big Leaves Rate (LKR per KG)</label>
+                  <input type="number" id="settings-big-rate" required min="0" value="180">
+                </div>
+                <div class="form-group">
+                  <label for="settings-small-rate">Default Small Leaves Rate (LKR per KG)</label>
+                  <input type="number" id="settings-small-rate" required min="0" value="220">
+                </div>
+                <div class="form-group">
+                  <label for="settings-transport-rate">Default Transport Cost (LKR per KG)</label>
+                  <input type="number" id="settings-transport-rate" required min="0" value="3">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Default Rates</button>
+              </form>
+            </div>
+            
+            <div class="card-panel">
+              <h2>Database Backup & Restore</h2>
+              <div class="settings-actions-panel mt-20">
+                <p class="text-muted mb-20">Manage your system data. We recommend making regular backups to protect your records.</p>
+                <div class="action-buttons-group">
+                  <button class="btn btn-secondary" onclick="exportDatabase()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    Export Database File (.json)
+                  </button>
+                  
+                  <div class="import-wrapper">
+                    <button class="btn btn-secondary" onclick="document.getElementById('import-file-input').click()">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                      Import Database File
+                    </button>
+                    <input type="file" id="import-file-input" style="display: none;" accept=".json" onchange="importDatabase(event)">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+    </main>
+  </div>
+
+  <!-- PRINT-OPTIMIZED INVOICE POPUP -->
+  <div id="invoice-modal" class="invoice-modal-overlay no-print">
+    <div class="invoice-modal-card">
+      <div class="invoice-modal-actions no-print">
+        <button class="btn btn-secondary" onclick="closeInvoiceModal()">Close Preview</button>
+        <button class="btn btn-primary" onclick="printInvoice()">Print Bill / Receipt</button>
+      </div>
+      
+      <!-- Actual printable invoice structure -->
+      <div class="printable-invoice" id="printable-area">
+        <div class="invoice-header">
+          <div class="invoice-company-logo">🍃</div>
+          <div class="invoice-company-info">
+            <h2>TEA SUPPLY MANAGEMENT</h2>
+            <p>Leaf Collection & Payout Invoice</p>
+            <p class="invoice-small-info">Regional Tea Estates, Sri Lanka</p>
+          </div>
+        </div>
+        
+        <div class="invoice-bill-meta">
+          <div class="meta-col">
+            <p><strong>Customer Name:</strong> <span id="inv-customer-name">Perera</span></p>
+            <p><strong>Customer ID:</strong> <span id="inv-customer-id">C001</span></p>
+          </div>
+          <div class="meta-col text-right">
+            <p><strong>Bill Month:</strong> <span id="inv-bill-month">June 2026</span></p>
+            <p><strong>Invoice ID:</strong> <span id="inv-bill-id">BILL-0000000</span></p>
+            <p><strong>Issued Date:</strong> <span id="inv-issued-date">2026-06-26</span></p>
+          </div>
+        </div>
+        
+        <table class="invoice-details-table">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th class="text-right">Big Leaves</th>
+              <th class="text-right">Small Leaves</th>
+              <th class="text-right">Total / Net</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Total Weight Collected (KG)</td>
+              <td class="text-right" id="inv-wt-big">520.5 KG</td>
+              <td class="text-right" id="inv-wt-small">210.0 KG</td>
+              <td class="text-right font-weight-bold" id="inv-wt-total">730.5 KG</td>
+            </tr>
+            <tr>
+              <td>2% Deduction (KG)</td>
+              <td class="text-right text-muted" id="inv-ded-big">-10.4 KG</td>
+              <td class="text-right text-muted" id="inv-ded-small">-4.2 KG</td>
+              <td class="text-right text-muted" id="inv-ded-total">-14.6 KG</td>
+            </tr>
+            <tr class="row-sub">
+              <td>Net Leaf Weight (KG)</td>
+              <td class="text-right" id="inv-net-big">510.1 KG</td>
+              <td class="text-right" id="inv-net-small">205.8 KG</td>
+              <td class="text-right font-weight-bold" id="inv-net-total">715.9 KG</td>
+            </tr>
+            <tr>
+              <td>Rate per KG (LKR)</td>
+              <td class="text-right" id="inv-rate-big">Rs. 180.00</td>
+              <td class="text-right" id="inv-rate-small">Rs. 220.00</td>
+              <td class="text-right">-</td>
+            </tr>
+            <tr class="row-sub">
+              <td><strong>Gross Leaf Earnings (LKR)</strong></td>
+              <td class="text-right" id="inv-earn-big">Rs. 91,818.00</td>
+              <td class="text-right" id="inv-earn-small">Rs. 45,276.00</td>
+              <td class="text-right font-weight-bold" id="inv-gross-earnings">Rs. 137,094.00</td>
+            </tr>
+            <tr>
+              <td colspan="3">Transport Cost (Deduction - Rs. 3 per Net KG)</td>
+              <td class="text-right text-negative" id="inv-transport">-Rs. 2,147.70</td>
+            </tr>
+            <tr>
+              <td colspan="3">Advances & Cash Issued (Deductions)</td>
+              <td class="text-right text-negative" id="inv-advances">-Rs. 20,000.00</td>
+            </tr>
+            <tr>
+              <td colspan="3">Fertilizer Supply Costs (Deductions)</td>
+              <td class="text-right text-negative" id="inv-fertilizer">-Rs. 4,500.00</td>
+            </tr>
+            <tr class="invoice-final-row">
+              <td colspan="3"><strong>FINAL NET PAYABLE TO CUSTOMER</strong></td>
+              <td class="text-right" id="inv-net-payable">Rs. 110,446.30</td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <div class="invoice-footer">
+          <div class="signature-line">
+            <div class="signature-box">
+              <div class="line"></div>
+              <p>Prepared By (Manager)</p>
+            </div>
+            <div class="signature-box">
+              <div class="line"></div>
+              <p>Received By (Customer)</p>
+            </div>
+          </div>
+          <p class="thank-you-msg">Thank you for your valuable supply! 🍃 Keep harvesting high quality tea.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
